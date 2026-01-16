@@ -1,3 +1,5 @@
+from typing import Final
+from pathlib import Path
 import pandas as pd
 import streamlit as st
 
@@ -6,17 +8,18 @@ from heatpro.district_heating_load import DistrictHeatingLoad
 from heatpro.external_factors import ExternalFactors
 from heatpro.temporal_demand import MonthlyHeatDemand, YearlyHeatDemand
 
-from backend.external_factors import plot_external_factors, plot_induced_factors
-import backend.factors as fc
-import backend.industry as ind
-import backend.residential as res
-import backend.hot_water as hw
-import backend.soil as sl
-from backend.pipeline import calculate_induced_factors, process_hot_water_temporal_demand, process_residential_temporal_demand, process_industry_temporal_demand, process_loss_temporal_demand, ending_dataframe
-from backend.visualisation import plot_generated_load, plot_monotone, plot_demand_vs_outside_temperature
+from heatpro_app.backend.external_factors import plot_external_factors, plot_induced_factors
+import heatpro_app.backend.factors as fc
+import heatpro_app.backend.industry as ind
+import heatpro_app.backend.residential as res
+import heatpro_app.backend.hot_water as hw
+import heatpro_app.backend.soil as sl
+from heatpro_app.backend.pipeline import calculate_induced_factors, process_hot_water_temporal_demand, process_residential_temporal_demand, process_industry_temporal_demand, process_loss_temporal_demand, ending_dataframe
+from heatpro_app.backend.visualisation import plot_generated_load, plot_monotone, plot_demand_vs_outside_temperature
 
 
 WATER_HEAT_CAPACITY = 1.162 # kWh/m^3/K
+APP_DIR: Final[Path] = Path(__file__).parent
 
 st.set_page_config(
     page_title="HeatPro App",
@@ -33,7 +36,7 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
-with open('logo/heatpro_app_logo.txt', 'r') as f:
+with (APP_DIR / 'logo/heatpro_app_logo.txt').open() as f:
     heatpro_app_logo = f.read()
 st.markdown(heatpro_app_logo,unsafe_allow_html=True)
 st.markdown("<h3>Streamlit App based on <a href='https://github.com/CEA-Liten/HeatPro'>HeatPro</a></h3>", unsafe_allow_html=True)
@@ -46,7 +49,7 @@ with st.expander("Description",expanded=True):
                     profile.** The resulting load curve also includes DHN supply and return temperatures.""")
         
 with st.sidebar:
-    with open('logo/CEA_LITEN_logo.txt', 'r') as f:
+    with (APP_DIR / 'logo/CEA_LITEN_logo.txt').open() as f:
         cea_logo = f.read()
     st.markdown(cea_logo,unsafe_allow_html=True)
     

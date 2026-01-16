@@ -6,7 +6,7 @@ from heatpro.disaggregation import weekly_weighted_disaggregate, monthly_weighte
 from heatpro.external_factors import ExternalFactors
 from heatpro.temporal_demand import YearlyHeatDemand, HourlyHeatDemand
 
-from backend import DAY_NUMBERS
+from heatpro_app.backend import DAY_NUMBERS
 
 def process_industry_temporal_demand(yearly_industry_load: YearlyHeatDemand, external_factors: ExternalFactors, weekly_industry_profile:pd.DataFrame, month_index: pd.DatetimeIndex) -> HourlyHeatDemand:
     monthly_industry_load = monthly_weighted_disaggregate(

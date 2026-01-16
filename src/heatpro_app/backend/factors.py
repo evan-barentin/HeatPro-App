@@ -2,7 +2,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from config import TemperatureDeparture, TemperatureReturn
+from ..config import TemperatureDeparture, TemperatureReturn
 
 def set_temperature_departure_board() -> TemperatureDeparture:
     col1, col2 = st.columns(2)

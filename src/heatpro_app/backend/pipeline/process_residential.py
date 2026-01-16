@@ -6,7 +6,7 @@ from heatpro.demand_profile import apply_weekly_hourly_pattern, basic_building_h
 from heatpro.disaggregation import weekly_weighted_disaggregate
 from heatpro.temporal_demand import HourlyHeatDemand, MonthlyHeatDemand
 
-from backend import DAY_NUMBERS
+from heatpro_app.backend import DAY_NUMBERS
 
 def process_residential_temporal_demand(external_factors: ExternalFactors, monthly_residential_load: MonthlyHeatDemand,non_heating_temperature: float, weekly_non_normalized_residential_profile: pd.DataFrame) -> HourlyHeatDemand:
     hourly_residential_profile = basic_building_heating_profile(

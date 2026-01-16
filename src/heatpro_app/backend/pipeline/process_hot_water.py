@@ -1,7 +1,7 @@
 import pandas as pd
 
-from backend import DAY_NUMBERS
-import config
+from heatpro_app.backend import DAY_NUMBERS
+import heatpro_app.config as config
 
 from heatpro.check import WEIGHT_NAME_REQUIRED
 from heatpro.demand_profile import apply_weekly_hourly_pattern, basic_hot_water_hourly_profile

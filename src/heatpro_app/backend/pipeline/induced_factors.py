@@ -3,7 +3,7 @@ import pandas as pd
 from heatpro.external_factors import ExternalFactors
 from heatpro.external_factors import closed_heating_season, burch_cold_water, basic_temperature_departure, basic_temperature_return, kasuda_soil_temperature
 
-import config
+import heatpro_app.config as config
 
 def calculate_induced_factors(external_factors: ExternalFactors, T_departure: config.TemperatureDeparture, T_return: config.TemperatureReturn, soil:config.Soil) -> pd.DataFrame:
     return pd.concat((

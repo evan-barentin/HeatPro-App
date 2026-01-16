@@ -5,7 +5,7 @@ import streamlit as st
 
 from heatpro.check import WEIGHT_NAME_REQUIRED
  
-from config import HotWater
+from ..config import HotWater
 
 def set_hot_water_config() -> HotWater:
     help_simultaneity="""

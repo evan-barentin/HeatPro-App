@@ -2,7 +2,7 @@ from typing import Tuple
 
 import streamlit as st
 
-from config import Soil
+from ..config import Soil
 
 def set_soil_temperature_board() -> Soil:
     col1, col2 = st.columns(2)
